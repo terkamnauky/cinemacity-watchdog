@@ -103,7 +103,15 @@ def collect():
     zjistí, která kina vůbec mají hlídaný sál (jedna sonda na kino + nápověda
     z API), a teprve ta se projdou do hloubky.
     """
-    cinemas = fetch_cinemas()
+   all_cinemas = fetch_cinemas()
+cinemas = {
+    cid: cinema
+    for cid, cinema in all_cinemas.items()
+    if "flora" in cinema.get("displayName", "").lower()
+}
+
+if not cinemas:
+    raise SystemExit("Kino Flora nebylo nalezeno!")
     dates_by_cinema = {cid: fetch_dates(cid) for cid in cinemas}
 
     candidates = hint_cinema_ids() & set(cinemas)
